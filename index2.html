@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohaned Trabelsi - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Poppins', sans-serif; background:#f9f9f9; color:#333; scroll-behavior: smooth; }
+a { text-decoration:none; }
+
+/* Header */
+header { background:#1e2a38; color:white; text-align:center; padding:80px 20px; position:relative; overflow:hidden; }
+header h1 { font-size:3em; animation: slideIn 1s ease-out forwards; }
+header p { margin:15px 0; font-size:1.2em; animation: slideIn 1.5s ease-out forwards; }
+header a { background:#3498db; padding:12px 25px; border-radius:5px; color:white; font-weight:600; display:inline-block; margin-top:20px; transition:0.3s; }
+header a:hover { background:#2980b9; }
+
+/* Animations header */
+@keyframes slideIn {
+  from { opacity:0; transform: translateY(30px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* Sections */
+section { padding:80px 20px; max-width:1000px; margin:auto; }
+h2 { color:#1e2a38; margin-bottom:40px; position:relative; }
+h2::after { content:''; width:60px; height:3px; background:#3498db; display:block; margin-top:10px; }
+
+/* Portfolio Grid */
+.portfolio { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:20px; }
+.portfolio img { width:100%; border-radius:10px; cursor:pointer; transition: transform 0.3s, box-shadow 0.3s; }
+.portfolio img:hover { transform: scale(1.05); box-shadow:0 10px 20px rgba(0,0,0,0.2); }
+
+/* Lightbox */
+.lightbox { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); display:none; justify-content:center; align-items:center; z-index:1000; }
+.lightbox img { max-width:90%; max-height:90%; border-radius:10px; }
+
+/* Contact */
+.contact p { margin:10px 0; font-size:1.1em; }
+.contact a { color:#3498db; transition:0.3s; }
+.contact a:hover { color:#2980b9; }
+
+/* Footer */
+footer { text-align:center; padding:30px 20px; background:#1e2a38; color:white; margin-top:50px; }
+
+/* Scroll Animation */
+.fade-up { opacity:0; transform: translateY(30px); transition: all 0.8s ease-out; }
+.fade-up.show { opacity:1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Mohaned Trabelsi</h1>
+    <p>Designer Graphique & Développeur Web</p>
+    <a href="file:///C:/Users/mhndm/Downloads/mohaned.pdf" download>Télécharger mon CV</a>
+</header>
+
+<section id="portfolio">
+    <h2>Mes Créations(photoshop et adobe illustrator)</h2>
+    <div class="portfolio">
+        <img src="spain vs turkey.png" alt="Design 1">
+        <img src="pub randa.jpg" alt="Design 2">
+        <img src="affiche-salle-sport-crossfit.png.webp" alt="Design 3">
+        <img src="tunis vs brasil.png" alt="Design 4">
+        <img src="PS_leverkusen_milan.webp" alt="Design 5">
+        <img src="c9292187317661.5db45f6d699eb.jpg" alt="Design 5">
+        <img src="modele-reseaux-sociaux-theme-du-voyage-du-tourisme-cadre-photo_47987-27094.avif" alt="Design 6">
+        <img src="talkSPORT-MP-2-620x840.png" alt="Design 8">
+        <img src="0c707ae3-7b18-420b-9bcf-6c995dff7c7d_1024.jpeg" alt="Design 9">
+    </div>
+</section>
+<section id="portfolio">
+    <h2>Mes Créations(les sites web(html,css,java))</h2>
+    <div class="portfolio">
+        <a href="file:///C:/Users/mhndm/Downloads/youtube-app-244.htm" site web>pour les telechargements</a>
+        <a href="file:///C:/Users/mhndm/Downloads/hahahah.html" site web>transport</a>
+        </div>
+</section>
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="contact fade-up">
+        <p>Email : <a href="mailto:mohaned.trabelsi@edu.isetcom.tn">mohaned.trabelsi@edu.isetcom.tn</a></p>
+        <p>instagram :<a href="https://www.instagram.com/______mhnd__//" target="_blank" style="text-decoration:none;">
+  <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" 
+       width="20" 
+       alt="Instagram">
+</a>
+    </div>
+</section>
+
+<footer>
+    &copy; 2025 Mohaned Trabelsi. Tous droits réservés.
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <img src="" alt="">
+</div>
+
+<script>
+// Lightbox
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+document.querySelectorAll('.portfolio img').forEach(img => {
+    img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+    });
+});
+lightbox.addEventListener('click', () => { lightbox.style.display = 'none'; });
+
+// Scroll animation
+const faders = document.querySelectorAll('.fade-up');
+const appearOptions = { threshold: 0.1 };
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+    entries.forEach(entry => {
+        if(entry.isIntersecting){ entry.target.classList.add('show'); observer.unobserve(entry.target); }
+    });
+}, appearOptions);
+faders.forEach(fader => { appearOnScroll.observe(fader); });
+</script>
+
+</body>
+</html>
